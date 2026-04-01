@@ -1,0 +1,17 @@
+Build a Python based reconciliation system to compare payment transactions with bank settlements
+Generate two datasets - 
+1.Transactions recorded by the platform
+2.Bank settlements
+
+Include realistic edge cases:
+1.A transaction that settles in the next month
+2.A rounding difference between transaction and settlement amounts
+3.Duplicate entries in bank settlements
+4.A refund entry without a matching original transaction
+
+Implement logic to:
+Match transactions using unique IDs
+Detect and categorize mismatches such as duplicates, timing differences,rounding issues, refunds, and missing settlements
+Output a structured reconciliation report
+
+Keep the code clean, readable, and modular using functions.

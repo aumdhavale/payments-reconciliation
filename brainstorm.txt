@@ -1,0 +1,36 @@
+Started by understanding the problem  it's basically a reconciliation issue between platform transactions and bank settlements.
+
+First thought: both datasets should ideally match using transaction ID, amount, and date. But since the question says they don’t match, I need to simulate real-world inconsistencies.
+
+Decided to create my own datasets instead of using external files. Planned to keep it simple but realistic.
+
+Identified the 4 required gap types:
+1.delayed settlement (next month)
+2.rounding mismatch
+3.duplicate entries
+4.refund without original transaction
+
+Initially thought of comparing lists directly, but that would be inefficient. Then decided to use a hashmap (dictionary) for transactions so lookup becomes faster.
+Also realized bank data can have duplicates, so used counting logic to track occurrences.
+
+Approach:
+1. Create transaction dataset (platform side)
+2. Create settlement dataset (bank side) with intentional issues
+3. Map transactions by ID
+4. Loop through settlements and compare
+5. Categorize issues into buckets
+
+While implementing, I noticed:
+- Date comparison should be month level, not exact date
+- Rounding differences need tolerance(not exact match)
+- Missing transaction IDs in bank data indicate refunds or errors
+
+Also added an extra check for transactions that never got settled (missing settlement),which can happen in real systems.
+
+Final approach is simple but structured:
+-Use dictionary for lookup
+-Use counter for duplicates
+-Use condition checks for each mismatch type
+-Store results in categorized output
+
+Goal was to keep the solution readable and close to real world reconciliation logic rather than overcomplicating it.
